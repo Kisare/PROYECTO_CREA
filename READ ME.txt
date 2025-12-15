@@ -1,0 +1,57 @@
+Shazam + :
+
+Un detector de Plagio Musical con Visión Artificial
+
+Proyecto final para la materia de Tópicos Avanzados de IA.
+
+(Abrir la carpeta SHAZAM+2.0 & el archivo SHAZAM+2.0 RECARGADO(ESTE ES EL BUENO))
+
+
+
+Este sistema detecta si una canción ha sido sampleada o plagiada por otra, utilizando técnicas de visión por computadora sobre espectrogramas de audio.
+
+
+
+Descripcion
+
+
+
+
+La mayoría de los detectores de audio fallan si se cambia la velocidad o el tono de la canción. Este proyecto convierte el audio en imágenes (Cromagramas CENS) y utiliza algoritmos de visión para encontrar similitudes estructurales.
+
+
+
+El pipeline de procesamiento es:
+
+
+1. Audio a Imagen: Transformada CQT y normalización CENS (Librosa).
+2. Filtros: Detección de bordes con Canny (OpenCV) para extraer la estructura.
+3. Feature Extraction: Uso de VGG16 (TensorFlow) para obtener vectores característicos.
+4. Matching: Cálculo de similitud de coseno.
+
+
+
+Estructura del Proyecto:
+
+
+cens_db/: Carpeta donde se guardan las huellas visuales generadas.
+SHAZAM_PRO.py: Script principal. Contiene toda la lógica de descarga, procesamiento y visualización.
+SHAZAM2.0: Dependencias de FFmpeg.
+
+
+
+
+Las librerías principales son:
+
+ tensorflow (Para la VGG16)
+ opencv-python (Para Canny y procesamiento de imagen)
+ librosa (Para análisis de audio)
+ matplotlib (Para gráficas)
+ yt-dlp (Para descargar audios de prueba)
+ scikit-learn (Para métricas de similitud)
+
+
+
+Instalación rápida:
+
+!pip install tensorflow opencv-python librosa matplotlib yt-dlp scikit-learn
